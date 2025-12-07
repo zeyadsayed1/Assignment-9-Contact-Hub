@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <meta name="description" content="Delicious Meals" />
+    <meta name="keywords" content="Food Meal dinner lunch" />
+    <link rel="shortcut icon" href="Images/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="CSS/all.min.css" />
+    <link rel="stylesheet" href="CSS/bootstrap.min.css" />
+    <!-- <link rel="stylesheet" href="CSS/style.css" /> -->
+    <link rel="stylesheet" href="CSS/style.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <header>
+      <nav
+        class="navbar navbar-expand-lg bg-white bg-opacity-50 fixed-top w-100 py-3 p-md-3"
+      >
+        <div class="container-fluid px-xl-4 px-lg-3 container-xl px-lg-0">
+          <div class="logo d-flex justify-content-center align-items-center">
+            <div
+              class="icon me-2 me-md-3 text-white d-flex justify-content-center align-items-center"
+            >
+              <i class="fa-solid fa fa-address-book fs-6"></i>
+            </div>
+            <div>
+              <h1 class="m-0 p-0 fs-4 fw-bold lh-sm">
+                Contact<span class="main-color">Hub</span>
+              </h1>
+              <p class="m-0 p-0 text-secondary d-none d-md-block fw-medium">
+                Smart Contact Manager
+              </p>
+            </div>
+          </div>
+
+          <ul
+            class="navbar-nav mt-lg-0 ms-auto d-flex flex-row align-items-center gap-2"
+          >
+            <li class="nav-item mt-lg-0">
+              <button
+                id="openFormBtn"
+                class="btn my-btn text-white fw-semibold d-flex gap-1"
+              >
+                <span class="me-1"
+                  ><i class="fa fa-plus fa-xs text-white"></i
+                ></span>
+                Add <span class="d-none d-md-block text-white"> Contact</span>
+              </button>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <span
+                class="fs-5 nav-icon d-flex justify-content-center align-items-center rounded-3"
+                ><i class="fa-solid fa-bell"></i
+              ></span>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <span
+                class="fs-5 nav-icon d-flex justify-content-center align-items-center rounded-3"
+              >
+                <i class="fa-solid fa-gear"></i
+              ></span>
+            </li>
+            <li class="nav-item d-flex align-items-center">
+              <div class="img overflow-hidden">
+                <img
+                  src="Images/avatar-2.jpg"
+                  class="w-100"
+                  alt="person"
+                  id="Image"
+                />
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="mt-5 pt-2" id="QuickStats">
+        <div class="container-fluid px-3 container-xl px-md-4 px-lg-3 pt-5">
+          <div class="row g-3">
+            <div class="col-6 col-md-4">
+              <div
+                class="card my-card rounded-4 my-border my-shadow d-flex flex-row"
+              >
+                <div
+                  class="icon bg-blue-gradient me-2 me-md-3 text-white d-flex justify-content-center align-items-center"
+                >
+                  <i class="fa-solid fa fa-users fa-sm"></i>
+                </div>
+                <div>
+                  <p
+                    class="lh-sm m-0 p-0 text-secondary fw-medium text-uppercase card-title"
+                  >
+                    Total
+                  </p>
+                  <p class="total-contacts lh-sm m-0 p-0 fw-bold fs-4">0</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-4">
+              <div
+                class="card my-card rounded-4 my-border my-shadow d-flex flex-row"
+              >
+                <div
+                  class="icon bg-orange-gradient me-2 me-md-3 text-white d-flex justify-content-center align-items-center"
+                >
+                  <i class="fa-solid fa fa-star fa-sm"></i>
+                </div>
+                <div>
+                  <p
+                    class="lh-sm m-0 p-0 text-secondary fw-medium text-uppercase card-title"
+                  >
+                    Favorites
+                  </p>
+                  <p class="total-favorites lh-sm m-0 p-0 fw-bold fs-4">0</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-4">
+              <div
+                class="card my-card rounded-4 my-border my-shadow d-flex flex-row"
+              >
+                <div
+                  class="icon bg-red-gradient me-2 me-md-3 text-white d-flex justify-content-center align-items-center"
+                >
+                  <i class="fa-solid fa fa-heart-pulse fa-sm"></i>
+                </div>
+                <div>
+                  <p
+                    class="lh-sm m-0 p-0 text-secondary fw-medium text-uppercase card-title"
+                  >
+                    Emergency
+                  </p>
+                  <p class="total-emergency lh-sm m-0 p-0 fw-bold fs-4">1</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="ContactsHeader">
+        <div
+          class="container-fluid px-3 container-xl px-md-4 px-lg-3 py-4 mt-2"
+        >
+          <div class="row g-4">
+            <div class="col-12 col-xl-8">
+              <div class="inner">
+                <article class="section-head">
+                  <h3 class="fs-2 fw-bold lh-3 m-0 p-0">All Contacts</h3>
+                  <p class="contactsCount m-0 p-0 text-secondary" style="font-size: 0.875rem">
+                    Manage and organize your 0 contacts
+                  </p>
+                </article>
+                <div class="mb-3 position-relative gray-color">
+                  <input
+                    type="email"
+                    class="form-control my-form rounded-3 mt-4"
+                    id="SearchInput"
+                    oninput="searchContacts(this)"
+                    aria-describedby="emailHelp"
+                    placeholder="Search by name, phone, or email..."
+                  />
+                  <div
+                    class="position-absolute gray-color top-50 translate-middle-y ms-2 ps-1"
+                  >
+                    <i class="fa fa-search"></i>
+                  </div>
+                </div>
+                <div id="cardsWrapper" class="cards row g-3"></div>
+                <div class="not-found d-none text-center py-5">
+                  <div
+                    class="mx-auto mb-3 d-flex align-items-center justify-content-center icon-placeholder"
+                  >
+                    <span
+                      ><i class="fas fa-address-book fa-3x my-gray-color"></i
+                    ></span>
+                  </div>
+                  <p class="my-gray-color fw-medium mb-1">No contacts found</p>
+                  <p class="my-gray-color small">
+                    Click "Add Contact" to get started
+                  </p>
+                </div>
+              </div>
+            </div>
+            <aside class="col-12 col-xl-4">
+              <div
+                class="inner d-flex flex-column position-sticky"
+                style="top: 110px"
+              >
+                <div
+                  class="card p-0 rounded-4 overflow-hidden my-border shadow-no-hover"
+                  id="Favorites"
+                >
+                  <div class="card-head z-3 my-card d-flex flex-row">
+                    <div
+                      class="icon rounded-3 bg-orange-gradient me-2 me-md-3 text-white d-flex justify-content-center align-items-center"
+                    >
+                      <i class="fa-solid fa fa-star fa-sm"></i>
+                    </div>
+                    <div>
+                      <p class="lh-2 m-0 p-0 fw-semibold card-title">
+                        Favorites
+                      </p>
+                      <p
+                        class="lh-sm m-0 p-0 text-secondary"
+                        style="font-size: 0.6875rem"
+                      >
+                        Quick access to starred contacts
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    id="FavoritesContacts"
+                    class="contacts overflow-y-auto row g-3"
+                  >
+                    <p class="text-secondary text-center mt-3 mb-0 p-0">
+                      No favorites yet
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="card p-0 rounded-4 mt-3 overflow-hidden my-border shadow-no-hover"
+                  id="Emergency"
+                >
+                  <div class="card-head z-3 my-card d-flex flex-row">
+                    <div
+                      class="icon rounded-3 bg-red-gradient me-2 me-md-3 text-white d-flex justify-content-center align-items-center"
+                    >
+                      <i class="fa-solid fa fa-heart-pulse fa-sm"></i>
+                    </div>
+                    <div>
+                      <p class="lh-2 m-0 p-0 fw-semibold card-title">
+                        Emergency
+                      </p>
+                      <p
+                        class="lh-sm m-0 p-0 text-secondary"
+                        style="font-size: 0.6875rem"
+                      >
+                        Important contacts for urgent calls
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    id="EmergencyContacts"
+                    class="contacts overflow-y-auto row g-3"
+                  >
+                    <p class="text-secondary text-center mt-3 mb-0 p-0">
+                      No emergency contacts
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div
+      id="ContactForm"
+      class="position-fixed d-none top-0 start-0 end-0 bottom-0 d-flex justify-content-center"
+    >
+      <div class="container d-flex justify-content-center align-items-center">
+        <div class="form-wrapper w-100 bg-white overflow-y-auto rounded-4">
+          <div
+            class="form-header py-3 px-4 d-flex align-items-center justify-content-between"
+          >
+            <h2 class="new-contact fs-5 lh-2 fw-bold m-0">Add New Contact</h2>
+            <h2 class="edit-contact fs-5 d-none lh-2 fw-bold m-0">
+              Edit Contact
+            </h2>
+            <span
+              id="formClose"
+              class="icon d-flex justify-content-center align-items-center"
+              ><i class="fa-solid fa-x fa-sm"></i
+            ></span>
+          </div>
+          <div class="form-body p-4">
+            <div class="d-flex flex-column align-items-center gap-3 pb-2">
+              <div
+                id="userPreview"
+                class="user-preview overflow-hidden position-relative rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+              >
+                <span><i class="fa-solid fa-user fa-2xl"></i></span>
+              </div>
+
+              <label
+                for="avatarInput"
+                class="btn btn-light d-inline-flex align-items-center gap-2 rounded-3 px-3 py-2 shadow-sm"
+              >
+                <i class="fa-solid fa-camera"></i>
+                Change Photo
+                <input
+                  type="file"
+                  id="avatarInput"
+                  accept="image/*"
+                  class="visually-hidden"
+                />
+              </label>
+
+              <input type="hidden" id="avatarPath" value="" />
+            </div>
+
+            <div class="mb-3">
+              <label for="userN" class="form-label"
+                >Full Name <span class="red-text">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control my-form"
+                placeholder="Enter full name"
+                id="userN"
+              />
+              <p class="input-erorr d-none red-text name mt-1">
+                Name should contain only letters and spaces (2-50 characters)
+              </p>
+            </div>
+            <div class="mb-3">
+              <label for="userNumber" class="form-label"
+                >Phone Number <span class="red-text">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control my-form"
+                placeholder="e.g., 01012345678"
+                id="userNumber"
+              />
+              <p class="input-erorr d-none red-text number mt-1">
+                Please enter a valid Egyptian phone number
+              </p>
+            </div>
+            <div class="mb-3">
+              <label for="userEmail" class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control my-form"
+                placeholder="name@example.com"
+                id="userEmail"
+              />
+              <p class="input-erorr d-none red-text email mt-1">
+                Please enter a valid email address
+              </p>
+            </div>
+            <div class="mb-3">
+              <label for="userAddress" class="form-label">Address</label>
+              <input
+                type="text"
+                class="form-control my-form"
+                placeholder="Enter address"
+                id="userAddress"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="selectGroup">Group</label>
+              <select
+                class="form-select"
+                id="selectGroup"
+                aria-label="Default select example"
+              >
+                <option selected>Select a group</option>
+                <option value="family">Family</option>
+                <option value="friend">Friend</option>
+                <option value="work">Work</option>
+                <option value="school">School</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="notes" class="form-label">Notes</label>
+              <textarea
+                class="form-control my-form"
+                placeholder="Add notes about this contact"
+                id="notes"
+              ></textarea>
+            </div>
+            <div class="d-flex gap-3 my-4">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="FavoriteCheck"
+                />
+                <label class="form-check-label" for="FavoriteCheck">
+                  <span><i class="fa fa-star fa-xs text-warning"></i></span>
+                  <span class="text-secondary fw-medium fs-6">Favorite</span>
+                </label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="EmergencyCheck"
+                />
+                <label class="form-check-label" for="EmergencyCheck">
+                  <span><i class="fa-solid fa-heart-pulse red-text"></i></span>
+                  <span class="text-secondary fw-medium fs-6">Favorite</span>
+                </label>
+              </div>
+            </div>
+            <div class="d-flex flex-column-reverse flex-md-row gap-3">
+              <div class="cancel btn rounded-3 w-100" id="cancelBtn">
+                Cancel
+              </div>
+              <div
+                class="save btn rounded-3 w-100 text-white"
+                onclick="addNewContact()"
+                id="savelBtn"
+              >
+                <span><i class="fa fa-check"></i></span> Save Contact
+              </div>
+              <div
+                class="save d-none btn rounded-3 w-100 text-white"
+                id="updateBtn"
+              >
+                <span><i class="fa fa-check"></i></span> Update Contact
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="JS/bootstrap.bundle.min.js"></script>
+
+    <!-- <script src="JS/index.js"></script> -->
+    <script src="JS/index.min.js"></script>
+  </body>
+</html>
