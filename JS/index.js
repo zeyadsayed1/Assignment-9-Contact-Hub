@@ -85,6 +85,8 @@ function addNewContact() {
       : (contact.avatarInput = null);
     contactsArray.push(contact);
     displayProduct(contactsArray);
+    updateEmergencyList();
+    updateFavoritesList();
     localStorage.setItem("contact", JSON.stringify(contactsArray));
     clearFormInputs();
     var inputs = [userN, userNumber, userEmail, userAddress, notes];
